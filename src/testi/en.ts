@@ -125,7 +125,7 @@ export const en: Testi = {
     prova: 'In the game there are five verses and you get sixteen seconds each. Here there are three, and you can take your time. Nobody’s filming.',
     alt: 'The maranza: La Ciunga, Lu Borsellu, Lu Cassa and Lu Drip next to their loudspeaker',
     strofa: 'Verse', di: 'of', tocca: 'Your turn',
-    esiti: { g: ['’N’antra! ’N’antra!', 'More! It rhymes and it stings.'], h: ['Questu era ’n complimentu, cocco.', 'That was a compliment, dear. It rhymes, but you stroked him.'], w: ['Fori rima! L’orecchie mie ancora sentono.', 'My ears still work: it stings, but the dialect doesn’t rhyme.'] },
+    esiti: { g: ['’N’antra! ’N’antra!', 'More! It rhymes and it stings.'], h: ['Questu era ’n complimentu, cocco.', 'That was a compliment, dear. It rhymes, but you patted him on the head.'], w: ['Fori rima! L’orecchie mie ancora sentono.', 'My ears still work: it stings, but the dialect doesn’t rhyme.'] },
     nando: 'Maestro Nando', avanti: 'Next', rifai: 'Start again', gioca: 'The rest is in the game',
     fine: [
       ['0 out of 3', 'You have to do the dance. Three people watched it, and one is grandma.'],

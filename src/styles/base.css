@@ -81,7 +81,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .tit>.tag{grid-column:1}.tit>.bollo{grid-column:2;grid-row:2}
 .intro{max-width:46ch;font-size:clamp(1.08rem,1rem + .3vw,1.28rem);line-height:1.42}
 .tit .cta{margin-top:4px}
-.note{display:flex;flex-wrap:wrap;gap:4px 18px;font:600 1.04rem/1.3 var(--str);color:#ffe3ad}
+.note{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font:600 1.04rem/1.3 var(--str);color:#ffe3ad}
 .bollo{align-self:center;width:clamp(96px,28vw,132px);margin:-10px -8px -10px 0;aspect-ratio:1;display:grid;place-content:center;text-align:center;transform:rotate(13deg);background:var(--giallo);color:var(--rossos);clip-path:polygon(50.0% 0.0%,57.4% 8.1%,67.1% 3.0%,71.2% 13.2%,82.1% 11.7%,82.6% 22.7%,93.3% 25.0%,89.9% 35.5%,99.2% 41.3%,92.5% 50.0%,99.2% 58.7%,89.9% 64.5%,93.3% 75.0%,82.6% 77.3%,82.1% 88.3%,71.2% 86.8%,67.1% 97.0%,57.4% 91.9%,50.0% 100.0%,42.6% 91.9%,32.9% 97.0%,28.7% 86.8%,17.9% 88.3%,17.4% 77.3%,6.7% 75.0%,10.1% 64.5%,0.8% 58.7%,7.5% 50.0%,0.8% 41.3%,10.1% 35.5%,6.7% 25.0%,17.4% 22.7%,17.9% 11.7%,28.7% 13.2%,32.9% 3.0%,42.6% 8.1%)}
 .bollo b{font:900 clamp(1.22rem,6vw,1.7rem)/.9 var(--tit)}
 .bollo span{font:400 clamp(.95rem,4.2vw,1.15rem)/1 var(--man);color:var(--ink)}
@@ -236,7 +236,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .posto{display:grid;align-content:start;gap:10px}
 .figu{--f:var(--rosso);background:#fff;padding:8px 8px 0;transform:rotate(var(--g,0deg));box-shadow:0 5px 9px -4px #5b3500a6;transition:transform .2s}
 .posto:hover .figu{transform:rotate(0) translateY(-5px)}
-.f-v{--f:#12734c}.f-o{--f:#ef7d1c}.f-o figcaption b{color:var(--ink)}.f-m{--f:#1f7fa6}.f-g{--f:#6b7780}
+.f-v{--f:#12734c}.f-o{--f:#ef7d1c}.figu.f-o figcaption b{color:var(--ink)}.f-m{--f:#1f7fa6}.f-g{--f:#6b7780}
 .ritr{position:relative;overflow:hidden;aspect-ratio:1/1.13;background:radial-gradient(circle,#ffffff3d 0 2px,#fff0 2.6px) 0 0/11px 11px,linear-gradient(color-mix(in srgb,var(--f) 74%,#fff),var(--f) 78%)}
 .ritr img{position:absolute;left:50%;top:5%;width:112%;max-width:none;transform:translateX(-50%)}
 .ritr .gio{position:absolute;left:0;top:9px;background:var(--giallo);color:var(--ink);font:600 .98rem/1 var(--str);padding:5px 10px 6px}
