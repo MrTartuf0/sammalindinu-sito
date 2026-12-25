@@ -3,4 +3,4 @@
 const { t, c = '' } = Astro.props as { t: string; c?: string };
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<p class={'marchio ' + c}><span>{t}</span><img src={base + 'vit-rocks.svg'} width="1778" height="425" alt="vit.rocks" loading={c === 'sucop' ? 'eager' : 'lazy'} decoding="async" /></p>
+<p class={'marchio ' + c}><span>{t}</span><a href="https://www.instagram.com/vit.rocks/" target="_blank" rel="noopener noreferrer" title="Instagram: @vit.rocks"><img src={base + 'vit-rocks.svg'} width="1778" height="425" alt="vit.rocks (Instagram)" loading={c === 'sucop' ? 'eager' : 'lazy'} decoding="async" /></a></p>

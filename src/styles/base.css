@@ -509,7 +509,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .pie{background:var(--ink);color:#d9d0c9;padding:clamp(38px,5vw,70px) var(--lato) 44px;display:grid;gap:26px}
 .pie .logo svg{width:min(300px,70vw)}
 .pie .righe{display:grid;gap:8px;max-width:86ch;font-size:1.01rem}
-.marchio{display:grid;gap:6px;justify-items:start;font:600 1rem/1 var(--str)}.marchio img{display:block;width:150px;height:auto}.sucop{color:#ffe3ad;grid-auto-flow:column;align-items:center;justify-content:start;gap:12px}.sucop img{width:124px}.suretro{color:#fff}.suretro img{width:172px}
+.marchio{display:grid;gap:6px;justify-items:start;font:600 1rem/1 var(--str)}.marchio img{display:block;width:150px;height:auto}.marchio a{display:block;padding:7px 0;margin:-7px 0}.marchio a:hover img{filter:brightness(1.12)}.marchio a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.sucop{color:#ffe3ad;grid-auto-flow:column;align-items:center;justify-content:start;gap:12px}.sucop img{width:124px}.suretro{color:#fff}.suretro img{width:172px}
 .pie ul{display:flex;flex-wrap:wrap;gap:8px 26px;font:600 1.12rem/1.3 var(--str);color:#fff}
 @media print{.cop{min-height:auto}}
 @media (min-width:900px) and (min-aspect-ratio:11/10){html[lang^=en] .tag{font-size:clamp(2.2rem,3.35vw,4.1rem)}}
