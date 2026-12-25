@@ -42,17 +42,11 @@ npm run build
 Il risultato è nella cartella `dist`.
 
 ## Metterla online
-Non parte niente da solo: la pagina va online solo quando qualcuno ci mette la cartella `dist`.
+Ci pensa GitHub: a ogni `git push` sul ramo `main` la pagina viene costruita e messa su https://mrtartuf0.github.io/sammalindinu-sito/ in un paio di minuti (`.github/workflows/pagina.yml`). Se qualcosa va storto resta online la versione di prima, e nella scheda «Actions» del repository si legge perché.
 
-La pagina è preparata per stare in `/sammalindinu-sito` su GitHub Pages. Con un dominio proprio:
+Per un dominio proprio: si cambia l'indirizzo in `astro.config.mjs` (`SITO` e `BASE`), in `public/robots.txt` e nelle impostazioni «Pages» del repository.
 
-```
-SITO=https://esempio.it BASE=/ npm run build
-```
-
-Prima di pubblicare controlla che:
-- il tasto «Gioca» apra il gioco giusto (`GIOCO` in `src/dati/gioco.ts`);
-- `SITO` e `BASE` siano quelli veri, altrimenti l'immagine del link non si vede.
+Prima di pubblicare controlla che il tasto «Gioca» apra il gioco giusto (`GIOCO` in `src/dati/gioco.ts`).
 
 ## Regole
 - Il marchio `public/vit-rocks.svg` non si ridisegna e non si ricolora.

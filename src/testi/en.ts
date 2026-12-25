@@ -270,7 +270,7 @@ export const en: Testi = {
       ['Is it really free?', 'Yes. No ads, nothing to buy, no sign-up.'],
       ['Do I have to install anything?', 'No, it opens in your browser. If you like, you can add it to the apps on your computer or phone from the game’s site, and then it works offline too.'],
       ['Is it suitable for kids?', 'No. It’s a rough game for adults. You can switch the blood off in the options, but not the language.'],
-      ['Are the characters real?', 'The ones on this page are invented. The game also has a few well-known people from Terni, in an affectionate parody with made-up dialogue: none of them took part or approved it.'],
+      ['Are the characters real?', 'The ones on this page are invented. The game also has a few well-known people from Terni, in an affectionate parody: what they say and do was made up by us, not by them.'],
       ['Are the town council, the bus company or the shops involved?', 'No. It’s an independent project. Places, bus lines and timetables come from public data. The companies and associations in the game are made up.'],
     ],
   },

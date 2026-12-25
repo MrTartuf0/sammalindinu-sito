@@ -272,7 +272,7 @@ export const it = {
       ['È gratis davvero?', 'Sì. Niente pubblicità, niente acquisti, niente registrazione.'],
       ['Devo installare qualcosa?', 'No, si apre nel browser. Se vuoi, dal sito del gioco puoi aggiungerlo alle app del computer o del telefono: così funziona anche senza internet.'],
       ['Va bene per i ragazzini?', 'No. È un gioco crudo, per maggiorenni. Il sangue si può togliere dalle opzioni, le parolacce no.'],
-      ['I personaggi sono veri?', 'Quelli di questa pagina sono inventati. Nel gioco c’è anche qualche ternano noto, in una parodia affettuosa con dialoghi inventati: nessuno di loro ha partecipato o approvato.'],
+      ['I personaggi sono veri?', 'Quelli di questa pagina sono inventati. Nel gioco c’è anche qualche ternano noto, in una parodia affettuosa: quello che dicono e che fanno l’abbiamo inventato noi, non loro.'],
       ['C’entrano il Comune, l’azienda degli autobus o i negozi?', 'No. È un progetto indipendente. Posti, linee e orari sono presi da dati pubblici, aziende e associazioni del gioco sono inventate.'],
     ],
   },
