@@ -1,0 +1,21 @@
+---
+import Ill from './Ill.astro';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const a = t.figurine;
+---
+<section class="fig" id="figurine">
+  <div class="testa"><h2>{a.h}</h2><p>{a.p}</p></div>
+  <ol class="album">
+    {a.g.map((g, i) => (
+      <li class="posto">
+        <figure class:list={['figu', 'f-' + g.c, g.olo && 'olo']} style={`--g:${[-1.4, .8, -.5, 1.6, -1, .4, 1.1][i % 7]}deg`}>
+          <div class="ritr"><Ill n={g.i} alt={`${g.n}, ${g.r.toLowerCase()}`} w={[240, 420, 640]} sizes="(max-width: 560px) 44vw, (max-width: 1000px) 30vw, 230px" />{g.gio && <span class="gio">{a.gioc}</span>}</div>
+          <figcaption><b>{i + 1}</b><strong>{g.n}</strong><span>{g.r}</span></figcaption>
+        </figure>
+        <blockquote><span lang="it">{g.q}</span>{g.e && <small>{g.e}</small>}</blockquote>
+      </li>
+    ))}
+    <li class="posto"><div class="vuoto"><b>20</b><strong>{a.manca[0]}</strong><span>{a.manca[1]}</span></div></li>
+  </ol>
+</section>

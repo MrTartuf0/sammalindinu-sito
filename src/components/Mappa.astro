@@ -1,0 +1,27 @@
+---
+import { Picture } from 'astro:assets';
+import Ill from './Ill.astro';
+import mappa from '../assets/mappa.jpg';
+import { suMappa } from '../dati/gioco';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const m = t.mappa;
+const p = (x: number, z: number) => { const q = suMappa(x, z); return `left:${q.left}%;top:${q.top}%`; };
+// small drawings laid on the paper
+const sopra: [string, number, number, number][] = [['branco', 4700, 3300, 9], ['raft', 6450, -350, 7.5], ['m_libellula', -4400, -2350, 9], ['m_bus', -2350, -260, 7], ['m_celestina', 700, -2150, 7], ['m_scafo', 9150, 3650, 7.5]];
+---
+<section class="map" id="mappa">
+  <div class="testa"><h2>{m.h}</h2><p>{m.p}</p></div>
+  <div class="tavolo" tabindex="0" role="group" aria-label={m.alt}>
+    <div class="foglio">
+      <Picture src={mappa} alt={m.alt} formats={['avif']} fallbackFormat="webp" widths={[1200, 2000, 3000, 4096]} sizes="(max-width: 900px) 1240px, min(94vw, 1720px)" quality={52} loading="lazy" class="carta" />
+      {sopra.map(([n, x, z, w]) => <div class="sopra" style={`${p(x, z)};width:${w}%`} aria-hidden="true"><Ill n={n} w={[240, 400]} sizes="160px" /></div>)}
+      {m.luoghi.map((l, i) => <a class:list={['spillo', suMappa(l.x, l.z).left > 84 && 'sx']} href={`#luogo-${i + 1}`} style={p(l.x, l.z)} data-l={i + 1}><b>{i + 1}</b><span>{l.n}</span></a>)}
+      <div class="pieghe" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="trasc">{m.trascina}</p>
+  <ul class="num">{m.numeri.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+  <ol class="luoghi">{m.luoghi.map((l, i) => <li id={`luogo-${i + 1}`}><h3>{l.n}</h3><p>{l.t}</p></li>)}</ol>
+  <p class="osm"><a href="https://www.openstreetmap.org/copyright" rel="noopener">{m.osm}</a></p>
+</section>

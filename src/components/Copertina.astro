@@ -1,0 +1,37 @@
+---
+import Fondale from './Fondale.astro';
+import Ill from './Ill.astro';
+import Marchio from './Marchio.astro';
+import logo from '../assets/logo.svg?raw';
+import { GIOCO } from '../dati/gioco';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const c = t.cop;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<header class="cop" id="su">
+  <div class="retino" aria-hidden="true"></div>
+  <Fondale />
+  <div class="fondo2" aria-hidden="true"></div>
+  <div class="velo" aria-hidden="true"></div>
+  <div class="faville" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i style={`--i:${i};--x:${(i * 53) % 100}`}></i>)}</div>
+  <nav class="cima" aria-label="Sammalindinu">
+    <ul>{t.nav.map(([h, n]) => <li><a href={h}>{n}</a></li>)}</ul>
+    <a class="altra" href={base + t.altra.href} hreflang={t.altra.hreflang} lang={t.altra.hreflang}>{t.altra.nome}</a>
+    <a class="gio" href={GIOCO}>{t.gioca}</a>
+  </nav>
+  <div class="scena" aria-hidden="true">
+    <div class="inseg"><Ill n="gazzella" w={[360, 720, 1100]} sizes="(max-width: 760px) 45vw, 30vw" eager /></div>
+    <div class="celi"><Ill n="celiaca" w={[420, 840, 1300]} sizes="(max-width: 760px) 62vw, 40vw" eager /></div>
+    <div class="cign"><Ill n="hero" w={[560, 900, 1300]} sizes="(max-width: 760px) 108vw, 58vw" eager /></div>
+  </div>
+  <div class="tit">
+    <h1><span class="logo" set:html={logo} /><span class="sotto">{c.sotto}</span></h1>
+    <p class="tag">{c.tag}</p>
+    <p class="bollo"><b>{c.bollo[0]}</b><span>{c.bollo[1]}</span></p>
+    <p class="intro">{c.p}</p>
+    <p class="cta"><a class="bot pieno" href={GIOCO}>{t.giocaSubito}</a><a class="bot ombra" href="#scatola">{c.apri}</a></p>
+    <ul class="note">{c.note.map((n) => <li>{n}</li>)}<li><a href="#lavori">{c.svil}</a></li></ul>
+    <Marchio t={t.svil} c="sucop" />
+  </div>
+</header>

@@ -1,0 +1,23 @@
+{
+  "name": "sammalindinu-sito",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pagina di presentazione di Sammalindinu, il gioco a mondo aperto ambientato a Terni.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/big-shoulders-display": "^6.0.0",
+    "@fontsource/patrick-hand": "^6.0.0",
+    "astro": "^7.5.3"
+  }
+}

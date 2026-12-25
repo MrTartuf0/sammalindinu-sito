@@ -1,0 +1,12 @@
+---
+// A drawing made with the game's models, in modern formats and in the sizes that are needed.
+import { Picture } from 'astro:assets';
+interface Props { n: string; alt?: string; w?: number[]; sizes?: string; eager?: boolean; class?: string }
+const { n, alt = '', w = [320, 640], sizes = '320px', eager = false, class: c = '' } = Astro.props;
+const tutte = import.meta.glob<{ default: ImageMetadata }>('../assets/ill/*.png', { eager: true });
+const src = tutte[`../assets/ill/${n}.png`]?.default;
+if (!src) throw new Error('Manca il disegno ' + n);
+const largh = w.filter((x) => x < src.width).concat(w.some((x) => x >= src.width) ? [src.width] : []);
+---
+<Picture src={src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={largh} sizes={sizes} quality={62}
+  loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'auto'} class={c} />

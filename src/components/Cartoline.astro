@@ -1,0 +1,23 @@
+---
+// Real pictures of the game, as postcards.
+import { Picture } from 'astro:assets';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const c = t.cartoline;
+const tutte = import.meta.glob<{ default: ImageMetadata }>('../assets/cartoline/*.jpg', { eager: true });
+const foto = (n: string) => tutte[`../assets/cartoline/${n}.jpg`].default;
+---
+<section class="car" id="cartoline">
+  <div class="testa"><h2>{c.h}</h2><p>{c.p}</p></div>
+  <ul class="cartoline">
+    {c.c.map(([n, d], i) => (
+      <li>
+        <figure>
+          <Picture src={foto(n)} alt={c.alt[i]} formats={['avif']} fallbackFormat="webp" widths={i ? [480, 800, 1200] : [640, 1100, 1800]} quality={58} loading="lazy"
+            sizes={i ? '(max-width: 699px) 82vw, (max-width: 1099px) 46vw, 31vw' : '(max-width: 699px) 82vw, (max-width: 1099px) 92vw, 63vw'} />
+          <figcaption>{d}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>

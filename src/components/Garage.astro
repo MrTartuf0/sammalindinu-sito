@@ -1,0 +1,28 @@
+---
+import Ill from './Ill.astro';
+import { MEZZI } from '../dati/gioco';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const g = t.garage;
+const max = [240, 13.5, 1.3, 600];
+// the armour of a scooter and that of a boar are very far apart: a square root keeps both readable
+const pct = (k: string) => MEZZI[k].map((v, i) => Math.round((i === 3 ? Math.sqrt(v / max[i]) : i === 2 ? (v - .7) / (max[i] - .7) : v / max[i]) * 100));
+---
+<section class="gar" id="garage">
+  <div class="testa"><h2>{g.h}</h2><p>{g.p}</p></div>
+  <ul class="lotti">
+    {g.m.map(([k, n, d], i) => {
+      const q = pct(k);
+      return (
+        <li class="lotto">
+          <p class="cart"><span>{g.lotto} {String(i + 1).padStart(2, '0')}</span></p>
+          <div class="foto"><Ill n={'m_' + k === 'm_solengu' ? 'hero' : 'm_' + k} alt={n} w={[300, 600, 900]} sizes="(max-width: 700px) 74vw, (max-width: 1100px) 44vw, 340px" /></div>
+          <h3>{n}</h3>
+          <p>{d}</p>
+          <dl>{g.voci.map((v, j) => <div><dt>{v}</dt><dd><i style={`width:${Math.max(4, q[j])}%`}></i>{j === 0 && <b>{MEZZI[k][0]} {g.kmh}</b>}</dd></div>)}</dl>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="altri">{g.altri}</p>
+</section>

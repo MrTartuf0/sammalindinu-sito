@@ -1,0 +1,27 @@
+---
+import Ill from './Ill.astro';
+import logo from '../assets/logo.svg?raw';
+import { GIOCO } from '../dati/gioco';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const s = t.scatola;
+// the same plate twice on one page: the names of its shades must differ
+const placca = logo.replace(/(id="|url\(#)(st|lt|rv|cp)L/g, '$1$2B');
+---
+<section class="scat" id="scatola">
+  <div class="dentro">
+    <div class="ogg" aria-hidden="true">
+      <div class="disco"><span>{s.disco[0]}</span><small>{s.disco[1]}</small></div>
+      <div class="box">
+        <div class="lato fronte"><div class="cielo"></div><Ill n="muso" w={[320, 640]} sizes="340px" /><span class="logo" set:html={placca} /><em>{t.cop.bollo[0]}</em></div>
+        <div class="lato dorso"><b>SAMMALINDINU</b><span>{s.dorso}</span></div>
+        <div class="lato sopra"></div>
+      </div>
+    </div>
+    <div class="testo">
+      <h2>{s.h}</h2>
+      {s.p.map((p) => <p>{p}</p>)}
+      <ol class="cont">{s.lista.map(([n, k, d, h]) => <li><a href={h === 'gioca' ? GIOCO : h}><b>{n}</b><span>{k}</span><small>{d}</small></a></li>)}</ol>
+    </div>
+  </div>
+</section>

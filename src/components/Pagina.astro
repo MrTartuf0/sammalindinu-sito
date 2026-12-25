@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Copertina from './Copertina.astro';
+import Scatola from './Scatola.astro';
+import Storia from './Storia.astro';
+import Mappa from './Mappa.astro';
+import Cartoline from './Cartoline.astro';
+import Figurine from './Figurine.astro';
+import Garage from './Garage.astro';
+import Programma from './Programma.astro';
+import Tascapane from './Tascapane.astro';
+import Amici from './Amici.astro';
+import Comandi from './Comandi.astro';
+import Retro from './Retro.astro';
+import Fine from './Fine.astro';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+---
+<Base t={t}>
+  <Copertina t={t} />
+  <main id="contenuto">
+    <Scatola t={t} />
+    <Storia t={t} />
+    <Mappa t={t} />
+    <Cartoline t={t} />
+    <Figurine t={t} />
+    <Garage t={t} />
+    <Programma t={t} />
+    <Tascapane t={t} />
+    <Amici t={t} />
+    <Comandi t={t} />
+    <Retro t={t} />
+  </main>
+  <Fine t={t} />
+</Base>
+<script>
+  // Small touches only: the page reads and works without any of this.
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cop = document.querySelector<HTMLElement>('.cop');
+  if (cop && !calmo && matchMedia('(hover: hover)').matches) {
+    let f = 0;
+    cop.addEventListener('pointermove', (e) => { if (f) return; f = requestAnimationFrame(() => { f = 0; cop.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); cop.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); }); });
+  }
+  // the unfindable sticker shines where you point at it
+  document.querySelectorAll<HTMLElement>('.olo').forEach((o) => o.addEventListener('pointermove', (e) => { const r = o.getBoundingClientRect(); o.style.setProperty('--mx', ((e.clientX - r.left) / r.width).toFixed(3)); o.style.setProperty('--my', ((e.clientY - r.top) / r.height).toFixed(3)); }));
+  // the map opens on the town; pointing at a pin lights up its line in the list, and the other way round
+  const tav = document.querySelector<HTMLElement>('.tavolo');
+  if (tav && tav.scrollWidth > tav.clientWidth) tav.scrollLeft = tav.scrollWidth * .39 - tav.clientWidth / 2;
+  document.querySelectorAll<HTMLElement>('.spillo').forEach((s) => {
+    const l = document.getElementById('luogo-' + s.dataset.l), su = (v: boolean) => { s.classList.toggle('su', v); l?.classList.toggle('su', v); };
+    for (const n of [s, l]) { n?.addEventListener('pointerenter', () => su(true)); n?.addEventListener('pointerleave', () => su(false)); }
+    s.addEventListener('focus', () => su(true)); s.addEventListener('blur', () => su(false));
+  });
+</script>

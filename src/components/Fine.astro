@@ -1,0 +1,24 @@
+---
+import logo from '../assets/logo.svg?raw';
+import Ill from './Ill.astro';
+import Marchio from './Marchio.astro';
+import { GIOCO, SEGNALA } from '../dati/gioco';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const placca = logo.replace(/(id="|url\(#)(st|lt|rv|cp)L/g, '$1$2F');
+---
+<section class="faq" id="domande">
+  <h2>{t.faq.h}</h2>
+  <div class="dom">{t.faq.d.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>
+<section class="fin">
+  <div class="cel" aria-hidden="true"><Ill n="m_cappati" w={[360, 700]} sizes="360px" /></div>
+  <div><h2 lang="it">{t.fine.h}</h2><p>{t.fine.p}</p><p class="cta"><a class="bot pieno" href={GIOCO}>{t.giocaSubito}</a></p></div>
+</section>
+<footer class="pie">
+  <span class="logo" set:html={placca} />
+  <div class="righe"><p>{t.piede.eta}</p><p>{t.piede.par}</p><p>{t.piede.dis} <a href="https://www.openstreetmap.org/copyright" rel="noopener">{t.mappa.osm}</a>.</p></div>
+  <ul><li><a href={GIOCO}>{t.gioca}</a></li><li><a href={SEGNALA} rel="noopener">{t.lavori.seg}</a></li><li><a href={base + t.altra.href} hreflang={t.altra.hreflang} lang={t.altra.hreflang}>{t.altra.nome}</a></li><li><a href="#su">{t.piede.su}</a></li></ul>
+  <Marchio t={t.svil} />
+</footer>

@@ -1,0 +1,23 @@
+---
+import Ill from './Ill.astro';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const f = ['arrivo', 'p_grifoni', 'p_elvira', 'muso'];
+---
+<section class="sto" id="storia">
+  <div class="testa"><h2>{t.storia.h}</h2><p>{t.storia.p}</p></div>
+  <ol class="vign">
+    {t.storia.v.map((v, i) => (
+      <li class={`v v${i + 1}`}>
+        <div class="fondo" aria-hidden="true">
+          {i === 0 && <span class="cartello">TERNI</span>}
+          {i === 2 && <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><path d="M-10 300V120l30-70 30 70v180zM70 300V60l38-90 38 90v240zM170 300V130l26-60 26 60v170zM250 300V40L292-60l42 100v260zM340 300V110l30-70 30 70v190z" /></svg>}
+        </div>
+        <Ill n={f[i]} alt={v.alt} w={[420, 760, 1000]} sizes="(max-width: 760px) 92vw, 46vw" />
+        <p class="dida">{v.d}</p>
+        <p class={i === 3 ? 'urlo' : 'fumetto'}>{v.b}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="dopo">{t.storia.dopo}</p>
+</section>

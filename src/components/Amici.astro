@@ -1,0 +1,15 @@
+---
+import Ill from './Ill.astro';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const a = t.amici;
+---
+<section class="ami" id="amici">
+  <div class="cartolina"><Ill n="gruppo" alt={a.alt} w={[480, 900, 1400]} sizes="(max-width: 900px) 92vw, 620px" /></div>
+  <div class="testo">
+    <h2>{a.h}</h2>
+    {a.p.map((p) => <p>{p}</p>)}
+    <p class="bigl" aria-hidden="true"><span>{a.bigl[0]}</span><b>{a.bigl[2]}</b><small>{a.bigl[1]}</small></p>
+    <p class="nota">{a.nota}</p>
+  </div>
+</section>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrtartuf0.github.io/sammalindinu-sito/sitemap-index.xml

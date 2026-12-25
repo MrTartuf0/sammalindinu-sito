@@ -1,0 +1,17 @@
+---
+import Ill from './Ill.astro';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const a = t.attrezzi, k = t.trucchi;
+---
+<section class="tas" id="tascapane">
+  <div class="testa"><h2>{a.h}</h2><p>{a.p}</p></div>
+  <ul class="pann">{a.a.map(([i, n]) => <li class={/turturu|palo|roncola|spara|grattugia|doppietta|carabina/.test(i) ? 'w' : 's'}><Ill n={'a_' + i} w={[200, 400]} sizes="(max-width: 700px) 45vw, 300px" /><span>{n}</span></li>)}</ul>
+  <div class="foglio2" id="trucchi">
+    <h2>{k.h}</h2>
+    <p>{k.p}</p>
+    <dl>{k.f.map(([w, d]) => <div><dt>{w}</dt><dd lang="it">{d}</dd></div>)}</dl>
+    <p class="resto" lang="it">{k.altri}</p>
+    <p class="firma">{k.firma}</p>
+  </div>
+</section>

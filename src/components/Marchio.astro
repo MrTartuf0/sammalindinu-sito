@@ -1,0 +1,6 @@
+---
+// the maker's mark (public/vit-rocks.svg, the owner's own drawing, never recoloured)
+const { t, c = '' } = Astro.props as { t: string; c?: string };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<p class={'marchio ' + c}><span>{t}</span><img src={base + 'vit-rocks.svg'} width="1778" height="425" alt="vit.rocks" loading={c === 'sucop' ? 'eager' : 'lazy'} decoding="async" /></p>
