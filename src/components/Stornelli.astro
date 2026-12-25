@@ -1,0 +1,55 @@
+---
+// Three verses of the game's rhyme battle, to be played here. Without scripts the verses can be read one after the other.
+import Ill from './Ill.astro';
+import { GIOCO } from '../dati/gioco';
+import { STROFE } from '../dati/stornelli';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const s = t.sfida, L = t.lingua === 'it' ? 1 : 2;
+---
+<section class="sfi" id="sfida" data-esiti={JSON.stringify(s.esiti)} data-fine={JSON.stringify(s.fine)}>
+  <div class="testa"><h2>{s.h}</h2><p>{s.p}</p></div>
+  <div class="duello">
+    <div class="tute"><Ill n="maranza" alt={s.alt} w={[420, 800, 1300]} sizes="(max-width: 900px) 96vw, 52vw" /></div>
+    <div class="gara">
+      <p class="prova">{s.prova}</p>
+      {STROFE.map((q, i) => (
+        <div class="strofa" data-n={i} hidden={false}>
+          <p class="lui"><b>Lu Borsellu</b><span lang="it">{q.a[0]}</span>{q.a[0] !== q.a[L] && <small>{q.a[L]}</small>}</p>
+          <p class="tocca">{s.tocca} <span>{s.strofa} {i + 1} {s.di} {STROFE.length}</span></p>
+          <ul>{q.ord.map((k) => <li><button type="button" data-k={k}><span lang="it">{q[k][0]}</span><small>{q[k][L]}</small></button></li>)}</ul>
+        </div>
+      ))}
+      <div class="esito" aria-live="polite"></div>
+      <p class="dopo2" hidden><button type="button" class="bot scuro avanti">{s.avanti}</button><button type="button" class="bot chiaro rifai">{s.rifai}</button><a class="bot pieno" href={GIOCO}>{s.gioca}</a></p>
+    </div>
+  </div>
+</section>
+<script>
+  const S = document.querySelector<HTMLElement>('#sfida');
+  if (S) {
+    const st = [...S.querySelectorAll<HTMLElement>('.strofa')], es = S.querySelector<HTMLElement>('.esito')!, dopo = S.querySelector<HTMLElement>('.dopo2')!;
+    const av = S.querySelector<HTMLElement>('.avanti')!, ri = S.querySelector<HTMLElement>('.rifai')!, gi = dopo.querySelector<HTMLElement>('a')!;
+    const E = JSON.parse(S.dataset.esiti!), F = JSON.parse(S.dataset.fine!);
+    let n = 0, punti = 0;
+    const scrivi = (a: string, b: string, c: string, d = '') => { es.className = 'esito ' + c; es.innerHTML = '<strong></strong><p></p>'; const s = es.children[0] as HTMLElement; s.textContent = a; if (d) s.lang = d; es.children[1].textContent = b; };
+    const vai = (i: number) => {
+      n = i; st.forEach((e, j) => (e.hidden = j !== i)); st[i]?.querySelectorAll('button').forEach((b) => { b.disabled = false; b.className = ''; });
+      es.className = 'esito'; es.textContent = ''; dopo.hidden = true; S.classList.remove('festa', 'ballo');
+    };
+    st.forEach((e) => e.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest('button'); if (!b || b.disabled) return;
+      const k = b.dataset.k!; if (k === 'g') punti++;
+      e.querySelectorAll('button').forEach((x) => { x.disabled = true; if (x.dataset.k === 'g') x.classList.add('buona'); });
+      b.classList.add('scelta'); scrivi(E[k][0], E[k][1], 'e-' + k, 'it');
+      S.classList.toggle('festa', k === 'g'); S.classList.toggle('ballo', k !== 'g');
+      dopo.hidden = false; av.hidden = false; ri.hidden = gi.hidden = true; av.focus({ preventScroll: true });
+    }));
+    av.addEventListener('click', () => {
+      if (n + 1 < st.length) { vai(n + 1); st[n].querySelector('button')?.focus({ preventScroll: true }); return; }
+      st.forEach((e) => (e.hidden = true)); const v = F[punti]; scrivi(v[0], v[1], 'fineg'); av.hidden = true; ri.hidden = gi.hidden = false; S.classList.toggle('festa', punti > 1); ri.focus({ preventScroll: true });
+    });
+    ri.addEventListener('click', () => { punti = 0; vai(0); st[0].querySelector('button')?.focus({ preventScroll: true }); });
+    vai(0);
+  }
+</script>

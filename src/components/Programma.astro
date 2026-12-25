@@ -7,10 +7,10 @@ const p = t.programma;
 <section class="pro" id="programma">
   <div class="manif">
     <div class="capo"><p class="sopra">{p.sopra}</p><h2>{p.h}</h2><p class="sotto">{p.sotto}</p></div>
-    <div class="ill1"><Ill n="raft" alt={p.alt1} w={[420, 800, 1200]} sizes="(max-width: 800px) 80vw, 480px" /></div>
+    <div class="ill1"><Ill n="ruzzolone" alt={p.alt1} w={[420, 800, 1150]} sizes="(max-width: 800px) 84vw, 500px" /></div>
     <div class="ore"><h3>{p.ore}</h3><dl>{p.p.map(([h, n, d]) => <div><dt>{h}</dt><dd><b>{n}</b><span>{d}</span></dd></div>)}</dl></div>
     <div class="semp"><h3>{p.sempre}</h3><ul>{p.s.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
-    <div class="ill2"><Ill n="branco" alt={p.alt2} w={[420, 800, 1100]} sizes="(max-width: 800px) 80vw, 480px" /></div>
+    <div class="ill2"><Ill n="siluro" alt={p.alt2} w={[480, 900, 1400]} sizes="(max-width: 899px) 100vw, 660px" /><Ill n="raft" alt={p.alt3} w={[360, 700]} sizes="(max-width: 899px) 60vw, 400px" class="raft" /></div>
     <p class="e">{p.e}</p>
   </div>
 </section>

@@ -1,0 +1,66 @@
+---
+// La Scureggiona: hold the button and she takes off, noise included. Without scripts only the drawing of the take-off is shown.
+import Ill from './Ill.astro';
+import { ACCESA, MEZZI } from '../dati/gioco';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const r = t.razzo;
+---
+<div class="razzo" id="scureggiona" data-v0={MEZZI.metanu[0]} data-v1={ACCESA} data-urla={JSON.stringify(r.urla)} data-trad={JSON.stringify(r.trad)} data-vuoto={r.vuoto} data-tieni={r.tieni} data-molla={r.molla}>
+  <div class="linee" aria-hidden="true"></div>
+  <div class="volo"><Ill n="scure" alt={r.alt} w={[480, 900, 1500]} sizes="(max-width: 900px) 130vw, 66vw" /></div>
+  <div class="fermo" aria-hidden="true"><Ill n="m_metanu" w={[420, 800]} sizes="(max-width: 900px) 92vw, 44vw" /></div>
+  <p class="urla" aria-hidden="true"><span lang="it"></span><small></small></p>
+  <div class="cruscotto">
+    <h3>{r.h}</h3>
+    <p>{r.p}</p>
+    <p class="tachi" aria-hidden="true"><b>{ACCESA}</b><span>{r.kmh}</span></p>
+    <p class="gas" aria-hidden="true"><span>{r.gas}</span><i><u></u></i></p>
+    <p class="premi"><button type="button" class="bot scuro">{r.tieni}</button><small>{r.rumore}</small></p>
+  </div>
+</div>
+<script>
+  const R = document.querySelector<HTMLElement>('.razzo');
+  if (R) {
+    R.classList.add('vivo');
+    const q = <T extends HTMLElement>(s: string) => R.querySelector<T>(s)!, d = R.dataset;
+    const b = q<HTMLButtonElement>('button'), num = q('.tachi b'), bar = q('.gas u'), ur = q('.urla span'), ut = q('.urla small');
+    const v0 = +d.v0!, v1 = +d.v1!, U = JSON.parse(d.urla!) as string[], T = JSON.parse(d.trad!) as string[];
+    let giu = false, gas = 1, v = v0, t0 = 0, n = 0, f = 0, vuoto = false, stop = () => {};
+    num.textContent = String(v0);
+    const grida = (s: string, tr = '') => { ur.textContent = s; ut.textContent = tr; };
+    // a saw that flutters like loose lips and some wind, made here with the browser's own synthesiser
+    let ac: AudioContext | undefined;
+    const suona = () => {
+      try {
+        ac ??= new AudioContext(); if (ac.state === 'suspended') ac.resume();
+        const c = ac, t = c.currentTime + .02, g = c.createGain(), lp = c.createBiquadFilter(), o = c.createOscillator(), o2 = c.createOscillator(), am = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+        const nb = c.createBuffer(1, c.sampleRate, c.sampleRate), D = nb.getChannelData(0); for (let i = 0; i < D.length; i++) D[i] = Math.random() * 2 - 1;
+        const w = c.createBufferSource(), wf = c.createBiquadFilter(), wg = c.createGain(); w.buffer = nb; w.loop = true; wf.type = 'bandpass'; wf.frequency.value = 640; wg.gain.value = .22;
+        o.type = 'sawtooth'; o2.type = 'square'; const f0 = 66 + Math.random() * 20;
+        o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * 1.5, t + 3.6); o2.frequency.setValueAtTime(f0 / 2, t); o2.frequency.linearRampToValueAtTime(f0 * .75, t + 3.6);
+        lfo.type = 'triangle'; lfo.frequency.setValueAtTime(21, t); lfo.frequency.linearRampToValueAtTime(34, t + 3.6); lg.gain.value = .42; am.gain.value = .55;
+        lp.type = 'lowpass'; lp.frequency.value = 760; lp.Q.value = 2.6; lfo.connect(lg).connect(am.gain); o.connect(am); o2.connect(am); w.connect(wf).connect(wg).connect(am); am.connect(lp).connect(g).connect(c.destination);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.26, t + .05);
+        for (const x of [o, o2, lfo, w]) x.start(t);
+        return () => { const e = c.currentTime; g.gain.cancelScheduledValues(e); g.gain.setTargetAtTime(0, e, .05); o.frequency.cancelScheduledValues(e); o.frequency.setTargetAtTime(f0 * 2.2, e, .08); for (const x of [o, o2, lfo, w]) x.stop(e + .4); };
+      } catch { return () => {}; }
+    };
+    const passo = (t: number) => {
+      const dt = Math.min(.05, (t - (t0 || t)) / 1000); t0 = t;
+      if (giu) { gas = Math.max(0, gas - dt / 3.6); v += (v1 - v) * Math.min(1, dt * 2.6); if (!gas) { vuoto = true; lascia(); } } else { gas = Math.min(1, gas + dt / 5); v += (v0 - v) * Math.min(1, dt * 2); }
+      num.textContent = String(Math.round(v)); bar.style.transform = `scaleX(${gas.toFixed(3)})`;
+      if (!giu && gas > .35 && vuoto) { vuoto = false; b.disabled = false; }
+      if (giu || gas < 1 || v - v0 > .5) f = requestAnimationFrame(passo); else { f = 0; t0 = 0; num.textContent = String(v0); grida(''); }
+    };
+    const premi = () => { if (giu || vuoto) return; giu = true; R.classList.add('via'); b.textContent = d.molla!; const i = n++ % U.length; grida(U[i], T[i]); stop = suona(); if (!f) { t0 = 0; f = requestAnimationFrame(passo); } };
+    const lascia = () => { if (!giu) return; giu = false; R.classList.remove('via'); b.textContent = d.tieni!; stop(); if (vuoto) { grida(d.vuoto!, T[U.length]); b.disabled = true; } else grida(''); };
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); premi(); });
+    for (const e of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(e, lascia);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); premi(); } });
+    b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') lascia(); });
+    // a screen reader only sends a click: one second and a half of flight
+    b.addEventListener('click', (e) => { if (e.detail === 0 && !giu) { premi(); setTimeout(lascia, 1500); } });
+  }
+</script>

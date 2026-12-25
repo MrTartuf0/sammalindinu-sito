@@ -5,10 +5,11 @@ export const SEGNALA = 'https://github.com/MrTartuf0/sammalindinu-gioco/issues/n
 // Pagina delle donazioni (Ko-fi, PayPal.Me…). Finché è vuota, il pulsante non compare.
 export const DONA = '';
 
-// Contati sul codice del gioco, versione 203.
+// Contati sul codice del gioco il 25 dicembre 2026 (attrezzi/lab/fatti.js). Qui sono un promemoria: nella pagina
+// i numeri stanno scritti nelle frasi di src/testi/it.ts e en.ts, da cambiare insieme a questi.
 export const N = {
-  missioni: 68, storia: 15, mezzi: 45, trucchi: 50, strade: 6417, edifici: 11832,
-  fermate: 243, linee: 15, alberi: 32281, cartoline: 29, km: [16.4, 8.2],
+  missioni: 69, storia: 15, mezzi: 46, trucchi: 51, attrezzi: 14, strade: 6417, edifici: 11832,
+  fermate: 243, linee: 15, alberi: 32281, negozi: 383, sagre: 6, cartoline: 29, stanza: 8, km: [16.4, 8.2],
 };
 
 // Bordi della mappa in metri: da qui le percentuali dei segnaposto.
@@ -24,4 +25,7 @@ export const MEZZI: Record<string, [number, number, number, number]> = {
   vispa: [97, 6.4, 0.98, 66], cappati: [126, 10.9, 1.04, 86], mitica: [173, 10.8, 1.24, 74],
   fera: [238, 13.5, 1.25, 100], bus: [86, 3.4, 0.95, 400], libellula: [187, 7, 1, 170],
   trattore: [47, 4.2, 1.1, 260], canottu: [12, 2.2, 1, 180], solengu: [76, 11, 1.3, 600],
+  punta: [155, 7.4, 1, 100], metanu: [97, 4.5, 1.02, 105], ultra: [166, 7, 1, 80], scafo: [85, 5.6, 1, 190],
 };
+// La Scureggiona con la fiamma accesa: la velocità misurata nel gioco.
+export const ACCESA = 229;

@@ -1,6 +1,7 @@
 ---
 import Ill from './Ill.astro';
-import { MEZZI } from '../dati/gioco';
+import Razzo from './Razzo.astro';
+import { ACCESA, MEZZI } from '../dati/gioco';
 import type { Testi } from '../testi/it';
 const { t } = Astro.props as { t: Testi };
 const g = t.garage;
@@ -10,6 +11,7 @@ const pct = (k: string) => MEZZI[k].map((v, i) => Math.round((i === 3 ? Math.sqr
 ---
 <section class="gar" id="garage">
   <div class="testa"><h2>{g.h}</h2><p>{g.p}</p></div>
+  <Razzo t={t} />
   <ul class="lotti">
     {g.m.map(([k, n, d], i) => {
       const q = pct(k);
@@ -19,7 +21,7 @@ const pct = (k: string) => MEZZI[k].map((v, i) => Math.round((i === 3 ? Math.sqr
           <div class="foto"><Ill n={'m_' + k === 'm_solengu' ? 'hero' : 'm_' + k} alt={n} w={[300, 600, 900]} sizes="(max-width: 700px) 74vw, (max-width: 1100px) 44vw, 340px" /></div>
           <h3>{n}</h3>
           <p>{d}</p>
-          <dl>{g.voci.map((v, j) => <div><dt>{v}</dt><dd><i style={`width:${Math.max(4, q[j])}%`}></i>{j === 0 && <b>{MEZZI[k][0]} {g.kmh}</b>}</dd></div>)}</dl>
+          <dl>{g.voci.map((v, j) => <div><dt>{v}</dt><dd>{j === 0 && k === 'metanu' && <i class="fia" style={`width:${Math.round((ACCESA / max[0]) * 100)}%`}></i>}<i style={`width:${Math.max(4, q[j])}%`}></i>{j === 0 && <b>{MEZZI[k][0]}{k === 'metanu' && ` → ${ACCESA}`} {g.kmh}</b>}</dd></div>)}</dl>
         </li>
       );
     })}

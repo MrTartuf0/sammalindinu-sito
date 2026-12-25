@@ -4,11 +4,18 @@ import itSvg from '../assets/controller-it.svg?raw';
 import enSvg from '../assets/controller-en.svg?raw';
 const { t } = Astro.props as { t: Testi };
 const c = t.comandi;
+const [, testa, corpo] = (t.lingua === 'it' ? itSvg : enSvg).match(/^(<svg[^>]*>)([\s\S]*)<\/svg>\s*$/)!;
+const vb = testa.match(/viewBox="([^"]+)"/)![1];
 ---
 <section class="com" id="comandi">
   <div class="testa"><h2>{c.h}</h2><p>{c.p}</p></div>
   <div class="due">
     <dl class="tasti">{c.t.map(([k, d]) => <div><dt>{k}</dt><dd>{d}</dd></div>)}</dl>
-    <figure class="pad" role="img" aria-label={c.alt} set:html={t.lingua === 'it' ? itSvg : enSvg} />
+    <figure class="pad" role="img" aria-label={c.alt}>
+      <svg class="pdx intero" viewBox={vb}><g id="pad-tutto" set:html={corpo} /></svg>
+      <svg class="meta" viewBox="36 24 506 424"><use href="#pad-tutto" /></svg>
+      <svg class="meta" viewBox="538 24 506 424"><use href="#pad-tutto" /></svg>
+      <figcaption>{c.insieme.map(([k, d]) => <span><b>{k}</b> {d}</span>)}</figcaption>
+    </figure>
   </div>
 </section>
