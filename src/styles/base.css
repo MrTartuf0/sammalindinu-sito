@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:12px}
 body{font:400 1.09rem/1.5 var(--txt);color:var(--ink);background:var(--ink);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-picture{display:contents}
+source{display:none}picture{display:contents}
 ul,ol{list-style:none;padding:0}
 h1,h2,h3{font-family:var(--tit);font-weight:900;text-transform:uppercase;line-height:.94;text-wrap:balance}
 h2{font-size:clamp(2.9rem,1.5rem + 6vw,6.6rem);letter-spacing:-.012em}
@@ -62,11 +62,11 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .cima .gio{background:var(--giallo);color:var(--ink);padding:9px 18px 10px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);font:900 1.24rem/1 var(--tit);text-transform:uppercase}
 .cima .gio:hover{text-decoration:none;background:#fff}
 .cima .gio:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--ink)}
-.scena{position:relative;z-index:1;flex:1 0 auto;height:min(104vw,51svh);margin:18px 0 -12vw}
+.scena{position:relative;z-index:1;flex:1 0 auto;height:min(104vw,47svh);margin:18px 0 -12vw}
 .scena>div{position:absolute;will-change:transform}
 .scena img{max-width:none;width:auto;height:auto}
 .cign{left:50%;bottom:0;transform:translate(calc(-50% + var(--px)*-16px),calc(var(--py)*-8px))}
-.cign img{height:min(106vw,54svh)}
+.cign img{height:min(106vw,50svh)}
 .celi{right:-17vw;bottom:14vw;transform:translate(calc(var(--px)*-34px),0)}
 .celi img{width:50vw}
 .inseg{display:none}
@@ -84,6 +84,8 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .bollo{align-self:center;width:clamp(96px,28vw,132px);margin:-10px -8px -10px 0;aspect-ratio:1;display:grid;place-content:center;text-align:center;transform:rotate(13deg);background:var(--giallo);color:var(--rossos);clip-path:polygon(50.0% 0.0%,57.4% 8.1%,67.1% 3.0%,71.2% 13.2%,82.1% 11.7%,82.6% 22.7%,93.3% 25.0%,89.9% 35.5%,99.2% 41.3%,92.5% 50.0%,99.2% 58.7%,89.9% 64.5%,93.3% 75.0%,82.6% 77.3%,82.1% 88.3%,71.2% 86.8%,67.1% 97.0%,57.4% 91.9%,50.0% 100.0%,42.6% 91.9%,32.9% 97.0%,28.7% 86.8%,17.9% 88.3%,17.4% 77.3%,6.7% 75.0%,10.1% 64.5%,0.8% 58.7%,7.5% 50.0%,0.8% 41.3%,10.1% 35.5%,6.7% 25.0%,17.4% 22.7%,17.9% 11.7%,28.7% 13.2%,32.9% 3.0%,42.6% 8.1%)}
 .bollo b{font:900 clamp(1.22rem,6vw,1.7rem)/.9 var(--tit)}
 .bollo span{font:400 clamp(.95rem,4.2vw,1.15rem)/1 var(--man);color:var(--ink)}
+@media (max-width:899px){.tit>.intro{order:4}.tit>.note{order:5}.tit>.marchio{order:6}}
+@media (max-width:560px){.tit .cta{flex-wrap:nowrap;gap:8px}.tit .cta .bot{font-size:clamp(1.12rem,5.15vw,1.5rem);padding:.72em .8em .78em;flex:1 1 auto;text-align:center;white-space:nowrap}}
 @media (min-width:900px) and (min-aspect-ratio:11/10){
   .fondale{left:0;top:0;width:100%;height:100%;aspect-ratio:auto}.fondo2{display:none}
   .cop::after{content:"";position:absolute;inset:auto 0 0;height:19%;z-index:-1;border-top:4px solid var(--ink);background:repeating-linear-gradient(90deg,#ffe3ad 0 74px,#ffe3ad00 74px 172px) 0 34%/auto 7px repeat-x,linear-gradient(#8d3a22,#4b1d17 70%,#35140f)}
@@ -99,6 +101,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
   .tit{margin-top:auto;width:min(44vw,860px);padding:0 0 clamp(18px,4svh,46px) var(--lato);gap:clamp(8px,1.5svh,18px)}
   .tag{font-size:clamp(2rem,min(4.3vw,7svh),5rem)}
   .intro{font-size:clamp(1rem,min(1.35vw,2.3svh),1.32rem);max-width:min(46ch,33vw)}
+  .tit .cta .bot{font-size:clamp(1.12rem,1.75vw,1.85rem)}
   .bollo{position:absolute;margin:0;top:11.5svh;right:4.4vw;width:clamp(120px,10.5vw,180px)}
   .bollo b{font-size:clamp(1.6rem,2.3vw,2.6rem)}.bollo span{font-size:clamp(1.1rem,1.4vw,1.5rem)}
 }
@@ -205,6 +208,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .luoghi p{margin-top:5px;max-width:46ch;line-height:1.4}
 .osm{max-width:1720px;margin:26px auto 0;font-size:.98rem;color:#ffd9d0}
 @media (min-width:640px){.luoghi{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){.luoghi{grid-auto-flow:column;grid-auto-columns:74vw;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--lato);padding-bottom:18px}.luoghi li{scroll-snap-align:start;background:#8f0f18;padding:16px 16px 18px 58px}.luoghi li::before{left:15px;top:15px}.luoghi li.su,.luoghi li:target{background:#6d0a12}.luoghi p{line-height:1.36}}
 @media (min-width:1080px){.luoghi{grid-template-columns:repeat(3,1fr)}.foglio{width:min(100%,1720px)}.trasc{display:none}.tavolo{overflow:visible}.spillo span{display:block}.spillo.sx span{left:auto;right:20px}}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
   .tavolo{perspective:2200px}
@@ -248,7 +252,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .vuoto b{font:900 3.2rem/1 var(--tit)}
 .vuoto strong{font:900 1.7rem/1 var(--tit);text-transform:uppercase}
 .vuoto span{font-size:1.03rem;line-height:1.35}
-@media (min-width:1180px){.album{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1180px){.album{grid-template-columns:repeat(6,1fr);max-width:1640px}}
 @media (max-width:560px){.fig{padding-left:0;padding-right:0}.fig .testa{padding:0 var(--lato)}.album{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:none;grid-auto-columns:44vw;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--lato);padding:8px var(--lato) 20px}.posto{scroll-snap-align:start}}
 
 /* ---------------- stornelli a dispettu ---------------- */
@@ -258,7 +262,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .tute::before{content:"";position:absolute;inset:4% 0 0;background:radial-gradient(ellipse 46% 60% at 50% 58%,#ffd063,#ff9d2e 46%,#ff9d2e00 72%)}
 .tute img{position:relative;width:100%}
 .gara{display:grid;gap:16px;align-content:start}
-.prova{font:600 1.12rem/1.34 var(--str);color:#cfeee0;max-width:52ch}
+.testa p.prova{font:600 1.14rem/1.34 var(--str);color:#cfeee0;max-width:52ch}.strofa,.dopo2{scroll-margin:26px}
 .strofa{display:grid;gap:14px}.strofa[hidden]{display:none}
 .lui{position:relative;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;padding:15px 22px 17px;display:grid;gap:5px}
 .lui::before{content:"";position:absolute;left:48px;top:-24px;width:40px;height:26px;background:var(--ink);clip-path:polygon(0 100%,100% 100%,22% 0)}
@@ -305,7 +309,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .premi .bot:disabled{background:#4a3a38;color:#cfc6c0;cursor:default}
 .premi small{font:600 1.06rem/1.2 var(--str)}
 .razzo:not(.vivo) :is(.fermo,.urla,.gas,.premi){display:none}
-.volo img{width:134%;max-width:none;margin:0 -17%}
+.volo img{width:128%;max-width:none;margin:0 0 0 -4%}
 .razzo.vivo .volo{opacity:0}
 .fermo img{width:min(100%,640px);margin:auto}
 .razzo.vivo :is(.volo,.fermo){grid-area:1/1;align-self:end}
@@ -314,7 +318,7 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .urla span{font:900 clamp(2rem,1.2rem + 3.4vw,4.2rem)/.92 var(--tit);color:var(--giallo);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;rotate:-3deg;transform-origin:0 100%}
 .urla small{font:600 1.16rem/1.2 var(--str);background:var(--ink);padding:5px 10px 6px}.urla small:empty{display:none}
 @media (max-width:899px){.razzo{padding-top:92px}}
-@media (min-width:900px){.razzo{grid-template-columns:1fr minmax(320px,.52fr);align-items:end;column-gap:40px;min-height:clamp(480px,46vw,720px)}.razzo .cruscotto{grid-column:2;grid-row:1}.volo{grid-area:1/1}.volo img{width:100%;margin:0}.fermo img{width:78%;margin:0 0 0 12%}}
+@media (min-width:900px){.razzo{grid-template-columns:1fr minmax(320px,.52fr);align-items:end;column-gap:40px;min-height:clamp(480px,46vw,720px)}.razzo .cruscotto{grid-column:2;grid-row:1}.volo{grid-area:1/1}.volo img{width:116%;margin:0 0 0 -5%}.fermo img{width:78%;margin:0 0 0 12%}}
 @media (prefers-reduced-motion:no-preference){
   .via .linee{animation:corsia .34s linear infinite;opacity:.9}.via .volo img{animation:trema .09s linear infinite alternate}.via .urla span{animation:urlo .3s cubic-bezier(.2,1.6,.4,1)}
 }
@@ -395,8 +399,10 @@ section{position:relative;padding:var(--alto) var(--lato)}
 .pagina{max-width:1560px;margin:14px auto 0;display:flex;justify-content:space-between;border-top:4px solid var(--ink);padding-top:10px;font:600 1.06rem/1 var(--str)}
 .tren{margin:clamp(10px,2vw,30px) calc(var(--lato)*-1) 0;height:clamp(230px,36vw,560px);overflow:hidden}
 .tren img{width:max(100%,820px);max-width:none}
+@media (max-width:760px){.tren{height:62vw}.tren img{width:172%;margin-left:-32%}}
 @media (min-width:761px){.lib .testa{padding-right:min(30vw,420px);min-height:clamp(260px,24vw,380px);align-content:start}}
-@media (max-width:760px){.lenz{position:static;width:52vw;margin:-6px 0 14px auto}.cab img{width:170px;margin:auto}.voce p{max-width:none}}
+@media (max-width:760px){.lenz{position:static;width:46vw;margin:-22px 0 6px auto}.voce p{max-width:none}
+.voci{columns:60vw;column-gap:22px;column-fill:auto;height:590px;scroll-snap-type:x proximity;overflow-x:auto;overflow-y:hidden;margin:0 calc(var(--lato)*-1);padding:0 17vw 0 var(--lato);column-rule:2px solid #17100f33;overscroll-behavior-x:contain}.cab{padding-top:20px}.cab img{width:210px;margin:auto}}
 
 /* ---------------- lu tascapane e li trucchi ---------------- */
 .tas{background:var(--accs) radial-gradient(circle,#10181d 0 3px,#10181d00 3.6px) 0 0/38px 38px;color:#fff;overflow:hidden}

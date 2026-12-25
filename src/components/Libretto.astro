@@ -7,7 +7,7 @@ const l = t.libretto;
 <section class="lib" id="libretto">
   <div class="testa"><h2>{l.h}</h2><p>{l.p}</p></div>
   <div class="lenz"><Ill n="lenzolu" alt={l.alt[0]} w={[300, 560, 760]} sizes="(max-width: 700px) 46vw, 360px" /></div>
-  <ol class="voci">
+  <ol class="voci" tabindex="0" aria-label={l.h}>
     {l.v.map(([n, d]) => <li class="voce"><h3 aria-label={n}><b aria-hidden="true">{n[0]}</b><span aria-hidden="true">{n.slice(1)}</span></h3><p>{d}</p></li>)}
     <li class="voce cab"><Ill n="cabina" alt={l.alt[1]} w={[260, 520]} sizes="240px" /></li>
   </ol>

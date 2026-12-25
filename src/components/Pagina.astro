@@ -53,6 +53,8 @@ const { t } = Astro.props as { t: Testi };
   document.querySelectorAll<HTMLElement>('.spillo').forEach((s) => {
     const l = document.getElementById('luogo-' + s.dataset.l), su = (v: boolean) => { s.classList.toggle('su', v); l?.classList.toggle('su', v); };
     for (const n of [s, l]) { n?.addEventListener('pointerenter', () => su(true)); n?.addEventListener('pointerleave', () => su(false)); }
+    // on a phone the places are cards in a row: bring the right one in front without moving the page
+    s.addEventListener('click', (e) => { const u = l?.parentElement; if (!l || !u || u.scrollWidth <= u.clientWidth) return; e.preventDefault(); document.querySelectorAll('.luoghi .su,.spillo.su').forEach((x) => x.classList.remove('su')); su(true); u.scrollTo({ left: l.offsetLeft - parseFloat(getComputedStyle(u).paddingLeft), behavior: calmo ? 'auto' : 'smooth' }); const b = u.getBoundingClientRect(); if (b.bottom > innerHeight) u.scrollIntoView({ block: 'end', behavior: calmo ? 'auto' : 'smooth' }); });
     s.addEventListener('focus', () => su(true)); s.addEventListener('blur', () => su(false));
   });
 </script>
