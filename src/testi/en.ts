@@ -7,7 +7,7 @@ export const en: Testi = {
     og: 'Sammalindinu: Valentì rides Lu Solengu the boar, with Terni and the Miranda star behind him',
   },
   salta: 'Skip to content',
-  nav: [['#mappa', 'Map'], ['#cartoline', 'The real thing'], ['#figurine', 'Characters'], ['#garage', 'Garage'], ['#programma', 'What’s on'], ['#libretto', 'A to Z'], ['#trucchi', 'Cheats'], ['#amici', 'With friends'], ['#retro', 'Specs']],
+  nav: [['#mappa', 'Map'], ['#cartoline', 'The real thing'], ['#figurine', 'Characters'], ['#garage', 'Garage'], ['#programma', 'What’s on'], ['#libretto', 'A to Z'], ['#trucchi', 'Tricks'], ['#amici', 'With friends'], ['#retro', 'Specs']],
   gioca: 'Play', giocaSubito: 'Play now',
   cop: {
     sotto: 'An open-world game set in Terni, Italy',
@@ -32,7 +32,7 @@ export const en: Testi = {
       ['1', 'used-car catalogue', 'Forty-six vehicles, one owner at a time', '#garage'],
       ['1', 'festival poster', 'The programme for 24 December', '#programma'],
       ['1', 'booklet', 'A to Z, made for the bathroom', '#libretto'],
-      ['1', 'sheet of cheats', 'In Grandma’s own hand', '#trucchi'],
+      ['1', 'sheet of tricks', 'In Grandma’s own hand', '#trucchi'],
       ['1', 'code for your friends', 'Up to eight in the same town', '#amici'],
     ],
   },
@@ -225,14 +225,14 @@ export const en: Testi = {
     a: [['turturu', 'Knotty club'], ['palo', 'Chestnut pole'], ['roncola', 'Billhook'], ['fionca', 'Slingshot'], ['pampe', 'Spice cake'], ['fumo', 'Smoke flares'], ['bottu', 'The Big Banger'], ['ruzzo', 'Cheese wheel'], ['pistola', 'La Nerina'], ['spara', 'Porchetta launcher'], ['grattugia', 'The Cheese Grater'], ['doppietta', 'Grandad’s shotgun'], ['carabina', 'La Solengara']],
   },
   trucchi: {
-    h: 'Grandma’s cheats',
+    h: 'Grandma’s tricks',
     p: 'Fifty-one words that make things happen. Press K and type. On a controller hold L1 and R1 and press five arrows.',
     f: [['NEVE', 'snow over the whole town'], ['CAPOCCIONE', 'a big head for everybody'], ['CIGNALI', 'boar invasion'], ['LIBELLULA', 'the helicopter, because a roof has no parking meter'], ['SIRENE', 'all five stars at once. Good luck']],
     altri: 'the other 46 are inside the game', firma: 'Grandma',
   },
   amici: {
     h: 'Eight of you in the same town',
-    p: ['Open a room, send the code and your friends turn up next to you: on foot, on wheels or in your passenger seat. No accounts, nothing to install.', 'There are races, the three-wheeler derby, the wheelie contest and the brawl in the amphitheatre. Cheats work for everyone: if one of you types NEVE, it snows on all of you.'],
+    p: ['Open a room, send the code and your friends turn up next to you: on foot, on wheels or in your passenger seat. No accounts, nothing to install.', 'There are races, the three-wheeler derby, the wheelie contest and the brawl in the amphitheatre. Tricks work for everyone: if one of you types NEVE, it snows on all of you.'],
     bigl: ['ROOM', 'admits 8', 'TRN-K24'],
     nota: 'The computers talk to each other directly, so whoever joins can work out your internet address. Only give the code to people you know.',
     alt: 'Valentì takes a selfie with Elvira, Nonno Libero, La Candela and Lu Smarmittatu',
@@ -240,8 +240,8 @@ export const en: Testi = {
   comandi: {
     h: 'Keyboard, controller or thumbs',
     p: 'A laptop touchpad is fine too. With a PlayStation or Xbox controller just press a button and the prompts change by themselves. On a phone you play sideways.',
-    t: [['W A S D', 'walk and drive'], ['Mouse', 'look around'], ['F', 'get on and off, boars included'], ['E', 'talk, use, buy'], ['Tab', 'open the haversack'], ['T', 'slow time down'], ['H', 'horn, siren or grunt'], ['K', 'Grandma’s cheats']],
-    insieme: [['L1 + R1', 'held, plus five arrows: Grandma’s cheats'], ['L3 + R3', 'Terni blood: time slows down']],
+    t: [['W A S D', 'walk and drive'], ['Mouse', 'look around'], ['F', 'get on and off, boars included'], ['E', 'talk, use, buy'], ['Tab', 'open the haversack'], ['T', 'slow time down'], ['H', 'horn, siren or grunt'], ['K', 'Grandma’s tricks']],
+    insieme: [['L1 + R1', 'held, plus five arrows: Grandma’s tricks'], ['L3 + R3', 'Terni blood: time slows down']],
     alt: 'Drawing of the controller with what each button does',
   },
   retro: {
