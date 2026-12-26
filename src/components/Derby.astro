@@ -1,0 +1,24 @@
+---
+// The match at the stadium: methane cars, a giant cake for a ball, two ovens for goals.
+import Ill from './Ill.astro';
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const d = t.derby;
+const riga = d.scorre.join('  ·  ') + '  ·  ';
+---
+<section class="der" id="derby">
+  <div class="notte">
+    <div class="testa"><h2>{d.h}</h2>{d.p.map((p) => <p>{p}</p>)}</div>
+    <div class="tabel" aria-hidden="true">
+      <p class="punti"><span>{d.sq[0]}</span><b>2</b><i>{d.ora}</i><b>2</b><span>{d.sq[1]}</span></p>
+      <p class="scorre"><span>{riga}</span><span>{riga}</span></p>
+    </div>
+    <div class="campo">
+      <Ill n="derby" alt={d.alt} w={[480, 900, 1300, 1700]} sizes="(max-width: 1240px) 98vw, 1180px" />
+      {d.fum.map(([q, e, chi], i) => <blockquote class={i ? 'ter' : 'per'}><p>{q}</p>{e && <p class="tr">{e}</p>}<footer>{chi}</footer></blockquote>)}
+    </div>
+  </div>
+  <div class="prato">
+    <dl class="cartelli">{d.l.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </div>
+</section>

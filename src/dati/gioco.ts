@@ -5,11 +5,11 @@ export const SEGNALA = 'https://github.com/MrTartuf0/sammalindinu-gioco/issues/n
 // Pagina delle donazioni (Ko-fi, PayPal.Me…). Finché è vuota, il pulsante non compare.
 export const DONA = '';
 
-// Contati sul codice del gioco il 25 dicembre 2026 (attrezzi/lab/fatti.js). Qui sono un promemoria: nella pagina
+// Contati sul codice del gioco il 26 dicembre 2026 (attrezzi/lab/fatti.js). Qui sono un promemoria: nella pagina
 // i numeri stanno scritti nelle frasi di src/testi/it.ts e en.ts, da cambiare insieme a questi.
 export const N = {
-  missioni: 69, storia: 15, mezzi: 46, trucchi: 51, attrezzi: 14, strade: 6417, edifici: 11832,
-  fermate: 243, linee: 15, alberi: 32281, negozi: 383, sagre: 6, cartoline: 29, stanza: 8, km: [16.4, 8.2],
+  missioni: 72, storia: 15, mezzi: 47, trucchi: 52, attrezzi: 14, strade: 6417, edifici: 11832,
+  fermate: 243, linee: 15, alberi: 32295, negozi: 384, sagre: 6, cartoline: 29, stanza: 8, km: [16.4, 8.2],
 };
 
 // Bordi della mappa in metri: da qui le percentuali dei segnaposto.

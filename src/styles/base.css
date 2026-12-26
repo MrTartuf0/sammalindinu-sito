@@ -370,6 +370,40 @@ section{position:relative;padding:var(--alto) var(--lato)}
 @media (min-width:1080px){.lotti{grid-template-columns:repeat(4,1fr)}.foto{height:clamp(170px,15vw,250px)}.foto img{max-height:clamp(170px,15vw,250px)}}
 @media (max-width:699px){.lotti{grid-auto-flow:column;grid-auto-columns:80vw;overflow-x:auto;scroll-snap-type:x mandatory}.lotto{scroll-snap-align:center}}
 
+/* ---------------- il derby ---------------- */
+.der{padding:0;color:#fff;background:#0d1730}
+.notte{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding:var(--alto) var(--lato) 0;display:grid;gap:clamp(22px,3vw,40px);background:radial-gradient(ellipse 46% 74% at 4% -6%,#fff3c98c,#fff3c900 70%),radial-gradient(ellipse 46% 74% at 96% -6%,#fff3c98c,#fff3c900 70%),linear-gradient(#0d1730,#1c2f5a 52%,#3a5486)}
+/* the stands, far away: four sizes of dots that never line up */
+.notte::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:clamp(190px,30vw,430px);opacity:.62;background:radial-gradient(circle,#c5161d 0 3px,#0000 3.6px) 0 0/23px 19px,radial-gradient(circle,#efe6d2 0 2.6px,#0000 3.2px) 9px 7px/31px 23px,radial-gradient(circle,#1f8a4c 0 3px,#0000 3.6px) 15px 3px/29px 27px,radial-gradient(circle,#ffd063 0 2px,#0000 2.6px) 4px 12px/47px 37px,#15203f;-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}
+.der .testa{margin:0;max-width:none}
+.der .testa h2{max-width:13ch}
+.tabel{align-self:center;justify-self:center;width:min(100%,620px);background:#0a0c10;border:9px solid #2c3339;border-radius:6px;box-shadow:0 18px 40px -14px #000c;overflow:hidden;position:relative}
+.tabel::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0000 1.15px,#0a0c10b8 1.7px) 0 0/4px 4px}
+.punti{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:clamp(8px,1.6vw,18px);padding:16px 18px 10px;font:900 clamp(1.5rem,1rem + 2.1vw,2.5rem)/1 var(--tit);text-transform:uppercase;color:#ffb62e;text-shadow:0 0 14px #ff8a0099}
+.punti span:last-child{text-align:right}
+.punti b{font-size:1.9em;line-height:.86;color:#ff5a3a;text-shadow:0 0 16px #ff3a1a99}
+.punti i{font-style:normal;color:#f4f1e4;text-shadow:0 0 12px #ffffff66;font-variant-numeric:tabular-nums}
+.scorre{display:flex;white-space:pre;border-top:3px solid #1c2126;padding:9px 0 11px;font:600 clamp(1.1rem,1rem + .5vw,1.35rem)/1 var(--str);color:#7fe08a;text-shadow:0 0 10px #2ad04a80}
+.campo{position:relative;justify-self:center;width:min(100% + var(--lato),1180px);margin:0 calc(var(--lato)*-.5) clamp(-34px,-2.6vw,-14px)}
+.campo img{width:100%}
+.campo blockquote{background:#fff;color:var(--ink);padding:14px 18px 15px;border:3px solid var(--ink);border-radius:20px;position:relative;font:600 1.13rem/1.28 var(--str);max-width:34ch}
+.campo blockquote footer{margin-top:7px;font:900 1.02rem/1 var(--tit);text-transform:uppercase;color:var(--rosso)}
+.campo .ter footer{color:var(--verde)}
+.campo .tr{font:400 1rem/1.3 var(--txt);margin-top:4px;color:#4a4140}
+.prato{position:relative;z-index:1;padding:clamp(56px,6vw,96px) var(--lato) var(--alto);background:linear-gradient(#ffffffd9 0 5px,#0000 5px) 0 clamp(26px,3vw,44px)/100% 100% no-repeat,repeating-linear-gradient(100deg,#1b7a3f 0 110px,#17703a 110px 220px)}
+.cartelli{max-width:1320px;margin:auto;display:grid;gap:clamp(12px,1.6vw,22px)}
+@media (min-width:700px){.cartelli{grid-template-columns:repeat(3,1fr)}}
+.cartelli>div{padding:20px 24px 24px;background:var(--rosso);border-top:7px solid #fff;border-bottom:7px solid #fff;box-shadow:0 14px 22px -10px #03251a}
+.cartelli>div:nth-child(2){background:#f6efdc;color:var(--ink);border-color:var(--verde)}
+.cartelli>div:nth-child(3){background:var(--verdes)}
+.cartelli dt{font:900 clamp(1.8rem,1.4rem + 1.2vw,2.5rem)/.95 var(--tit);text-transform:uppercase;margin-bottom:8px}
+.cartelli dd{font-size:1.12rem;line-height:1.42}
+.notte{z-index:0}
+@media (max-width:959px){.campo{display:grid;gap:12px;justify-items:start}.campo blockquote.ter{justify-self:end}.campo img{order:3;margin-top:-4px}.campo blockquote{margin:0 calc(var(--lato)*.5)}.campo blockquote::after{content:"";position:absolute;left:34px;bottom:-14px;border:solid #0000;border-width:14px 10px 0;border-top-color:var(--ink)}.campo .ter::after{left:auto;right:44px}}
+@media (min-width:960px){.notte{grid-template-columns:1.12fr 1fr;align-items:start}.campo{grid-column:1/-1;margin-top:clamp(30px,5vw,84px)}.campo blockquote{position:absolute}.campo .per{right:-1%;top:-7%;border-bottom-right-radius:3px}.campo .ter{left:1%;top:1%;border-bottom-left-radius:3px}}
+@media (prefers-reduced-motion:no-preference){.scorre span{animation:scorre 21s linear infinite}}
+@keyframes scorre{to{transform:translateX(-100%)}}
+
 /* ---------------- il manifesto ---------------- */
 .pro{background:var(--verde) radial-gradient(circle,#0b4c32 0 1.5px,#0b4c3200 2px) 0 0/9px 9px}
 .manif{position:relative;max-width:1280px;margin:auto;background:var(--carta);color:var(--ink);padding:clamp(22px,4.4vw,70px);display:grid;gap:clamp(22px,3vw,40px);box-shadow:0 24px 50px -18px #021d13}
