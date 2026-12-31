@@ -1,0 +1,32 @@
+---
+// Il foglietto con le ultime aggiunte: per aggiornarlo si cambiano solo data e voci in src/testi/it.ts e en.ts.
+import type { Testi } from '../testi/it';
+const { t } = Astro.props as { t: Testi };
+const f = t.foglietto;
+---
+<section class="fog" id="foglietto">
+  <div class="velina">
+    <span class="graf" aria-hidden="true"></span>
+    <header><h2>{f.h}</h2><p>{f.p}</p></header>
+    <p class="timbro"><b>{f.timbro}</b><span>{f.data}</span></p>
+    <ul>{f.v.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
+    <p class="storto"><b>{f.storto}</b> {f.st}</p>
+  </div>
+</section>
+<style>
+  .fog{background:radial-gradient(120% 90% at 50% 0,#6b7780,var(--accs));padding-block:clamp(56px,7vw,110px)}
+  .velina{position:relative;max-width:1180px;margin:0 auto;padding:clamp(26px,4.4vw,64px) clamp(20px,4.6vw,72px) clamp(28px,4vw,56px);background:linear-gradient(94deg,#0000 49.8%,#00000012 50%,#0000 50.6%),#fdf6c9;transform:rotate(-.7deg);box-shadow:0 2px 0 #fff8 inset,0 26px 60px #0007}
+  .graf{position:absolute;left:clamp(26px,5vw,70px);top:14px;width:46px;height:7px;border-radius:4px;background:linear-gradient(#eef2f4,#8d979e);box-shadow:0 2px 3px #0006;transform:rotate(4deg)}
+  header{display:grid;gap:12px;max-width:min(100%,46rem)}
+  h2{font-size:clamp(2.3rem,1.3rem + 4vw,4.6rem);color:var(--verdes)}
+  header p{font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.4;max-width:44ch}
+  .timbro{position:absolute;right:clamp(14px,4vw,60px);top:clamp(16px,3.4vw,44px);display:grid;gap:2px;padding:.5em .8em;border:3px solid var(--rosso);border-radius:6px;color:var(--rosso);font:700 1rem/1.1 var(--str);letter-spacing:.05em;text-transform:uppercase;text-align:center;transform:rotate(7deg);mix-blend-mode:multiply;opacity:.86}
+  .timbro span{font-weight:500}
+  ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.2vw,28px) clamp(24px,4vw,60px);margin-top:clamp(24px,3.4vw,46px)}
+  li{display:grid;gap:3px;align-content:start;padding-top:12px;border-top:2px solid #17100f2e}
+  li b{font:900 clamp(1.35rem,1.2rem + .5vw,1.7rem)/1.02 var(--tit);text-transform:uppercase}
+  li span{line-height:1.42}
+  .storto{margin-top:clamp(24px,3vw,40px);font:400 clamp(1.25rem,1.15rem + .4vw,1.5rem)/1.32 var(--man);color:#1c3f8f;max-width:62ch}
+  .storto b{text-decoration:underline;text-underline-offset:.16em}
+  @media (max-width:760px){.timbro{position:static;justify-self:start;width:max-content;margin-top:18px;transform:rotate(-2.5deg)}.velina{transform:none}}
+</style>
