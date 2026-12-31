@@ -9,7 +9,7 @@ export const DONA = '';
 // i numeri stanno scritti nelle frasi di src/testi/it.ts e en.ts, da cambiare insieme a questi.
 export const N = {
   missioni: 81, storia: 17, mezzi: 50, trucchi: 52, attrezzi: 14, strade: 6418, edifici: 11832,
-  fermate: 243, linee: 15, alberi: 32295, negozi: 384, sagre: 6, cartoline: 44, stanza: 8, km: [16.4, 8.2],
+  fermate: 243, linee: 15, alberi: 32295, negozi: 1071, sagre: 6, cartoline: 44, stanza: 8, km: [16.4, 8.2],
 };
 
 // Bordi della mappa in metri: da qui le percentuali dei segnaposto.
