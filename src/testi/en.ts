@@ -3,7 +3,7 @@ export const en: Testi = {
   lingua: 'en', html: 'en-GB', altra: { nome: 'Italiano', href: '', hreflang: 'it' },
   seo: {
     titolo: 'Sammalindinu, a free open-world game set in Terni, Italy',
-    descr: 'Christmas Eve in Terni, and somebody wants to steal the waterfall. A free 3D open-world game in your browser, built on the real map of an Italian steel town, with 47 vehicles and a boar you can ride.',
+    descr: 'Christmas Eve in Terni, and somebody wants to steal the waterfall. A free 3D open-world game in your browser, built on the real map of an Italian steel town, with 50 vehicles and a boar you can ride.',
     og: 'Sammalindinu: Valentì rides Lu Solengu the boar, with Terni and the Miranda star behind him',
   },
   salta: 'Skip to content',
@@ -29,7 +29,7 @@ export const en: Testi = {
       ['12', 'postcards', 'Taken inside the game, no make-up', '#cartoline'],
       ['23', 'stickers', 'Plus one gap, like every honest album', '#figurine'],
       ['3', 'spiteful verses', 'Try them now, against four tracksuits', '#sfida'],
-      ['1', 'used-car catalogue', 'Forty-seven vehicles, one owner at a time', '#garage'],
+      ['1', 'used-car catalogue', 'Fifty vehicles, one owner at a time', '#garage'],
       ['1', 'match ticket', 'Terni v Perugia, and you can eat the ball', '#derby'],
       ['1', 'festival poster', 'The programme for 24 December', '#programma'],
       ['1', 'booklet', 'A to Z, made for the bathroom', '#libretto'],
@@ -53,7 +53,7 @@ export const en: Testi = {
     p: 'This is the real valley of Terni, in Umbria. Streets, houses, woods and rivers come from OpenStreetMap data, the mountains from terrain surveys. You can go everywhere, with no loading screens.',
     trascina: 'Drag the map to see the rest',
     alt: 'Illustrated map of the Terni valley, from the airfield to Lake Piediluco',
-    numeri: [['16.4 × 8.2', 'kilometres'], ['6,417', 'streets'], ['11,832', 'buildings'], ['243', 'bus stops'], ['32,295', 'trees']],
+    numeri: [['16.4 × 8.2', 'kilometres'], ['6,418', 'streets'], ['11,832', 'buildings'], ['243', 'bus stops'], ['32,295', 'trees']],
     luoghi: [
       { x: 5735, z: 1000, n: 'Marmore Falls', t: 'The reason for all this. The sluice wheels turn to the right: the Romans built them, not the hardware shop.' },
       { x: 8300, z: 2750, n: 'Lake Piediluco', t: 'Speedboats, swan-shaped pedal boats and a four-hundred-kilo catfish.' },
@@ -144,7 +144,7 @@ export const en: Testi = {
   },
   garage: {
     h: 'All used, almost all legal',
-    p: 'Forty-seven ways to travel by land, water and air. They dent where you hit them, the workshop can tune them, and the parked ones are yours to borrow.',
+    p: 'Fifty ways to travel by land, water and air. They dent where you hit them, the workshop can tune them, and the parked ones are yours to borrow.',
     voci: ['Speed', 'Kick', 'Grip', 'Armour'], kmh: 'km/h', lotto: 'Lot',
     m: [
       ['celestina', 'La Celiaca', 'Red coupé. Outside the station from minute one, keys in the ignition.'],
@@ -164,7 +164,7 @@ export const en: Testi = {
       ['canottu', 'Lu Canottu', 'No engine, three office workers.'],
       ['solengu', 'Lu Solengu', 'All-wheel drive. Parks wherever he likes.'],
     ],
-    altri: 'And thirty-one more, from a tiny 1968 hatchback to the steelworks lorry.',
+    altri: 'And thirty-four more, from a tiny 1968 hatchback to the steelworks lorry.',
   },
   derby: {
     h: 'Terni v Perugia, played with a cake',
@@ -204,7 +204,7 @@ export const en: Testi = {
       ['Ambulance shift', 'You drive. Gently, there are people in the back.'],
       ['The last bus', 'You drive that too, on a real line.'],
     ],
-    e: 'Plus card games for money, robberies, races, taxi rides, ramps, speed cameras, moving trains to jump on and 29 postcards to photograph.',
+    e: 'Plus card games for money, bingo, a dance contest, robberies, races, taxi rides, bicycles, ramps, speed cameras, moving trains to jump on and 44 postcards to photograph.',
     alt1: 'Valentì and the Councillor run from a pecorino as tall as they are', alt2: 'The giant catfish leaps over the speedboat while Nonna Tinca waits with a frying pan', alt3: 'Four people paddling a yellow raft',
   },
   libretto: {

@@ -5,7 +5,7 @@ export const it = {
   lingua: 'it', html: 'it-IT', altra: { nome: 'English', href: 'en/', hreflang: 'en' },
   seo: {
     titolo: 'Sammalindinu, il gioco open world gratis ambientato a Terni',
-    descr: 'Terni, vigilia di Natale: qualcuno vuole portarsi via la Cascata. Un gioco 3D a mondo aperto, gratis e nel browser, con la mappa vera della Conca Ternana, 47 mezzi e un cinghiale da cavalcare.',
+    descr: 'Terni, vigilia di Natale: qualcuno vuole portarsi via la Cascata. Un gioco 3D a mondo aperto, gratis e nel browser, con la mappa vera della Conca Ternana, 50 mezzi e un cinghiale da cavalcare.',
     og: 'Sammalindinu: Valentì in groppa a Lu Solengu, con Terni e la stella di Miranda alle spalle',
   },
   salta: 'Vai al contenuto',
@@ -31,7 +31,7 @@ export const it = {
       ['12', 'cartoline', 'Fotografate dentro il gioco, senza trucco', '#cartoline'],
       ['23', 'figurine', 'Più un posto vuoto, come in ogni album serio', '#figurine'],
       ['3', 'strofe a dispetto', 'Da provare subito, contro quattro tute', '#sfida'],
-      ['1', 'catalogo dell’usato', 'Quarantasette mezzi, un proprietario alla volta', '#garage'],
+      ['1', 'catalogo dell’usato', 'Cinquanta mezzi, un proprietario alla volta', '#garage'],
       ['1', 'biglietto dello stadio', 'Terni–Perugia, il pallone si mangia', '#derby'],
       ['1', 'manifesto della festa', 'Il programma del 24 dicembre, ora per ora', '#programma'],
       ['1', 'libretto', 'Dalla A alla Z, si legge in bagno', '#libretto'],
@@ -55,7 +55,7 @@ export const it = {
     p: 'È la Conca Ternana vera. Strade, case, boschi e fiumi vengono dai dati di OpenStreetMap, le montagne dal rilievo del terreno. Si gira tutta, senza schermate di caricamento.',
     trascina: 'Trascina la mappa per vedere il resto',
     alt: 'Mappa illustrata della Conca Ternana, dall’aviosuperficie al lago di Piediluco',
-    numeri: [['16,4 × 8,2', 'chilometri'], ['6.417', 'strade'], ['11.832', 'edifici'], ['243', 'fermate dell’autobus'], ['32.295', 'alberi']],
+    numeri: [['16,4 × 8,2', 'chilometri'], ['6.418', 'strade'], ['11.832', 'edifici'], ['243', 'fermate dell’autobus'], ['32.295', 'alberi']],
     luoghi: [
       { x: 5735, z: 1000, n: 'Cascata delle Marmore', t: 'Il motivo di tutto questo. Le paratoie si girano verso destra: le hanno fatte i Romani, mica il ferramenta.' },
       { x: 8300, z: 2750, n: 'Lago di Piediluco', t: 'Motoscafi, pedalò a forma di cigno e un siluro di quattro quintali.' },
@@ -146,7 +146,7 @@ export const it = {
   },
   garage: {
     h: 'Tutto usato, quasi tutto in regola',
-    p: 'Quarantasette mezzi per terra, per acqua e per aria. Si ammaccano dove li colpisci, in officina si truccano e quelli parcheggiati si prendono in prestito.',
+    p: 'Cinquanta mezzi per terra, per acqua e per aria. Si ammaccano dove li colpisci, in officina si truccano e quelli parcheggiati si prendono in prestito.',
     voci: ['Velocità', 'Scatto', 'Tenuta', 'Corazza'], kmh: 'km/h', lotto: 'Lotto',
     m: [
       ['celestina', 'La Celiaca', 'Coupé rossa. Sta davanti alla stazione dal primo minuto, con le chiavi dentro.'],
@@ -166,7 +166,7 @@ export const it = {
       ['canottu', 'Lu Canottu', 'Zero motore, tre impiegati.'],
       ['solengu', 'Lu Solengu', 'Trazione integrale. Parcheggia dove gli pare.'],
     ],
-    altri: 'Più altri trentuno, dalla Ciriola del ’68 al camion delle Acciaierie.',
+    altri: 'Più altri trentaquattro, dalla Ciriola del ’68 al camion delle Acciaierie.',
   },
   derby: {
     h: 'Terni–Perugia si gioca col dolce',
@@ -206,7 +206,7 @@ export const it = {
       ['Croce Rossoverde', 'Alla guida dell’ambulanza. Con garbo, che dietro c’è gente.'],
       ['L’urdima corsa', 'L’autobus lo porti tu, su una linea vera.'],
     ],
-    e: 'E poi briscola a soldi, rapine, gare, tassì, rampe, autovelox, treni da prendere al volo e 29 cartoline da fotografare.',
+    e: 'E poi briscola a soldi, tombola, gara di ballo, rapine, gare, tassì, biciclette, rampe, autovelox, treni da prendere al volo e 44 cartoline da fotografare.',
     alt1: 'Valentì e l’Assessore scappano davanti a una forma di pecorino alta come loro', alt2: 'Lu Siluru salta sopra il motoscafo; Nonna Tinca lo aspetta con la padella', alt3: 'Quattro persone remano su un canotto giallo',
   },
   libretto: {
