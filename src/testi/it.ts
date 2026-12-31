@@ -216,12 +216,12 @@ export const it = {
     timbro: 'Aggiunto dopo la stampa', data: '31 dicembre 2026',
     v: [
       ['Lu Derby da solu', 'Uno contro uno contro il computer, senza aspettare gli amici. Se ti ribalti, la macchina si rimette in piedi da sola: a te resta la figuraccia.'],
+      ['Versione fumetto', 'Contorni a china e colori pieni, come un giornaletto. Sui telefoni stanchi parte da sola, sugli altri la scegli tu dalle Opzioni.'],
       ['Salire o guidare', 'Sull’autobus fermo scegli tu: passeggero o autista. L’orario è quello vero in tutti e due i casi.'],
       ['Fiori a tempo', 'La gara di ballo non ha più le frecce. Ci sono i fiori, e si colgono quando batte la musica.'],
       ['Il cielo è libero', 'Con l’elicottero si atterra sui tetti, tribuna dello stadio compresa. Per scendere, auguri.'],
       ['Ombre morbide', 'Nette sotto i piedi, sfumate lontano. Come quelle vere, ma in dicembre a Terni.'],
       ['Che devo fà?', 'La storia adesso ti dice sempre la prossima mossa, e la missione persa riparte da dove l’hai persa.'],
-      ['Rastrelliere', 'Sessantotto, con le biciclette sopra. Alla Cascata ci si arriva anche così. A tornare è discesa.'],
       ['Frecce sotto il pollice', 'Sul telefono si sterza con due frecce grandi. Più tieni premuto, più gira.'],
     ],
     storto: 'Ancora storto', st: 'Su alcuni iPhone si chiude da solo, e certe cose si rompono mentre ne aggiustiamo altre. Se ne trovi una, dal gioco premi U: ci arriva con la foto e il posto.',

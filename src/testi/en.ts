@@ -214,12 +214,12 @@ export const en: Testi = {
     timbro: 'Added after printing', data: '31 December 2026',
     v: [
       ['The derby, on your own', 'One against one against the computer, no friends needed. Roll your car and it gets back on its wheels by itself. The embarrassment is still yours.'],
+      ['The comic version', 'Ink outlines and full colours, like a cheap comic book. Tired phones get it by themselves, everybody else finds it in Options.'],
       ['Ride or drive', 'When a bus stops you choose: passenger or driver. The timetable is the real one either way.'],
       ['Flowers on the beat', 'The dance contest has lost its arrows. Now there are flowers, and you pick them in time with the music.'],
       ['The sky is clear', 'You can land the helicopter on roofs, stadium stand included. Getting down is your problem.'],
       ['Soft shadows', 'Sharp at your feet, blurred further away. Like real ones, only in December and in Terni.'],
       ['What now?', 'The story always tells you the next move, and a lost mission restarts where you lost it.'],
-      ['Bicycle racks', 'Sixty-eight of them, with bicycles in. You can even ride to the waterfall. Coming back is downhill.'],
       ['Arrows under your thumb', 'On a phone you steer with two big arrows. The longer you press, the more it turns.'],
     ],
     storto: 'Still crooked', st: 'On some iPhones it closes by itself, and some things break while we fix others. If you find one, press U in the game: it reaches us with a picture and the place.',
