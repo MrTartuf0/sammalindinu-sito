@@ -8,7 +8,7 @@ export const DONA = '';
 // Contati sul codice del gioco il 31 dicembre 2026 (attrezzi/lab/fatti.js). Qui sono un promemoria: nella pagina
 // i numeri stanno scritti nelle frasi di src/testi/it.ts e en.ts, da cambiare insieme a questi.
 export const N = {
-  missioni: 81, storia: 17, mezzi: 50, trucchi: 52, attrezzi: 14, strade: 6418, edifici: 11832,
+  missioni: 84, storia: 19, mezzi: 50, trucchi: 52, attrezzi: 14, strade: 6418, edifici: 11832,
   fermate: 243, linee: 15, alberi: 32295, negozi: 1935, sagre: 6, cartoline: 44, stanza: 8, km: [16.4, 8.2],
 };
 
