@@ -213,7 +213,7 @@ export const en: Testi = {
     p: 'The box was already sealed. The game wasn’t. Whatever arrived after printing is written here.',
     timbro: 'Added after printing', data: '31 December 2026',
     v: [
-      ['The real shops', 'More than a thousand, each where it really is and in the right order along the pavement. The big chains have our names and their own colours: guess which is which.'],
+      ['The real shops', 'Almost two thousand, each where it really is and in the right order along the pavement. The big chains have our names and their own colours: guess which is which.'],
       ['The toll gate', 'The Perugini have nailed together a toll gate on viale Eroi dell’Aria: “Entrance to Umbria”, two euros a head. You can pay. Or there’s a coach in the queue.'],
       ['Six places to take back', 'The park, the station, the jetty, the steelworks, Papigno and Miranda. Each one two ways, with your head or with your hands. Nobody checks which.'],
       ['The mole', 'Somebody in Terni tells Perugia everything. Three people to tail, three photos and an oral exam in the local dialect.'],

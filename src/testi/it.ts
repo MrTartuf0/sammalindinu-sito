@@ -215,7 +215,7 @@ export const it = {
     p: 'La scatola era già chiusa e il gioco no. Quello che è arrivato dopo la stampa sta scritto qui.',
     timbro: 'Aggiunto dopo la stampa', data: '31 dicembre 2026',
     v: [
-      ['I negozi veri', 'Più di mille, ognuno al posto suo e nell’ordine giusto sul marciapiede. Le grandi catene hanno un nome nostro e i colori loro: indovinale.'],
+      ['I negozi veri', 'Quasi duemila, ognuno al posto suo e nell’ordine giusto sul marciapiede. Le grandi catene hanno un nome nostro e i colori loro: indovinale.'],
       ['Lu Casellu', 'I Perugini hanno piantato un casello di tavole su viale Eroi dell’Aria: «Ingresso in Umbria», due euro a testa. Si può pagare. Oppure in coda c’è un pullman.'],
       ['Sei posti da riprendere', 'Passeggiata, stazione, pontile, acciaieria, Papigno e Miranda. Ognuno in due modi, con la testa o con le mani. Nessuno controlla quale usi.'],
       ['La Talpa', 'Qualcuno a Terni racconta tutto a Perugia. Tre pedinamenti, tre foto e un esame di ternano, orale.'],
